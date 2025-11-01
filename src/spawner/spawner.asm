@@ -418,8 +418,8 @@ _Read_Scenario_INI_Dont_Create_Units_Earlier:
     mov     cl, al
     call    0x005DD290 ; Create_Units(int)
 
-    push    ebp
-    call    _ally_by_spawn_location
+;    push    ebp
+;    call    _ally_by_spawn_location
 
     call    initMumble
 
@@ -951,8 +951,8 @@ _Read_Scenario_INI_Assign_Houses_And_Spawner_House_Settings:
     cmp byte[SpawnerTeamName], 0
     je  .dont_set_name
 
-    push SpawnerTeamName
-    call set_team_name
+;    push SpawnerTeamName
+;    call set_team_name
 
 .dont_set_name:
     mov byte [IsDoingAlliancesSpawner], 0
@@ -1123,7 +1123,7 @@ Initialize_Spawn:
     jz .Ret_Exit
 
     mov dword [SpawnerActive], 1
-    mov dword [PortHack], 1 ; default enabled
+;    mov dword [PortHack], 1 ; default enabled
 
     call Load_SPAWN_INI
     cmp eax, 0
@@ -1147,7 +1147,7 @@ Initialize_Spawn:
     call Load_House_Countries_Spawner
     call Load_House_Handicaps_Spawner
     call Load_Spawn_Locations_Spawner
-    call Load_Spectators_Spawner
+;    call Load_Spectators_Spawner
     
     call Load_Global_Flags_Spawner
     
@@ -1276,13 +1276,13 @@ Initialize_Spawn:
     SpawnINI_Get_Bool str_Settings, str_RunAutoSS, 0
     mov byte [RunAutoSS], al
 
-    SpawnINI_Get_Int str_Settings, str_AutoSaveGame, -1
-    mov dword [AutoSaveGame], eax
-    mov dword [NextAutoSave], eax
-    mov byte [SavesDisabled], 0
-
-    SpawnINI_Get_Int str_Settings, str_NextSPAutoSaveId, 0
-    mov dword [NextSPAutoSaveId], eax
+;    SpawnINI_Get_Int str_Settings, str_AutoSaveGame, -1
+;    mov dword [AutoSaveGame], eax
+;    mov dword [NextAutoSave], eax
+;    mov byte [SavesDisabled], 0
+;
+;    SpawnINI_Get_Int str_Settings, str_NextSPAutoSaveId, 0
+;    mov dword [NextSPAutoSaveId], eax
     
     SpawnINI_Get_Bool str_Settings, str_AimableSams, 0
     mov byte [AimableSams], al
@@ -1302,8 +1302,8 @@ Initialize_Spawn:
     SpawnINI_Get_Bool str_Settings, str_AutoDeployMCV,0
     mov byte [AutoDeployMCV], al
 
-    SpawnINI_Get_Bool str_Settings, str_SkipScoreScreen, dword[SkipScoreScreen]
-    mov byte [SkipScoreScreen], al
+;    SpawnINI_Get_Bool str_Settings, str_SkipScoreScreen, dword[SkipScoreScreen]
+;    mov byte [SkipScoreScreen], al
 
     SpawnINI_Get_Bool str_Settings, str_QuickMatch, 0
     mov byte [QuickMatch], al
@@ -1327,36 +1327,36 @@ Initialize_Spawn:
     SpawnINI_Get_String str_Settings, str_DifficultyName, str_Empty, eax, 30
 
     ; tunnel ip
-    lea eax, [TempBuf]
-    SpawnINI_Get_String str_Tunnel, str_Ip, str_Empty, eax, 32
-
-    lea eax, [TempBuf]
-    push eax
-    call [inet_addr]
-    mov [TunnelIp], eax
-
-    ; tunnel port
-    SpawnINI_Get_Int str_Tunnel, str_Port, 0
-    and eax, 0xffff
-    push eax
-    call htons
-    mov word [TunnelPort], ax
-
-    ; tunnel id
-    SpawnINI_Get_Int str_Settings, str_Port, 0
-    and eax, 0xffff
-    push eax
-    call htons
-    mov word [TunnelId], ax
-
-    cmp word[TunnelPort],0
-    jne .nosetport
-    SpawnINI_Get_Int str_Settings, str_Port, 1234
-    mov word [ListenPort], ax
-    jmp .portset
-.nosetport:
-    mov word [ListenPort], 0
-.portset:
+;    lea eax, [TempBuf]
+;    SpawnINI_Get_String str_Tunnel, str_Ip, str_Empty, eax, 32
+;
+;    lea eax, [TempBuf]
+;    push eax
+;    call [inet_addr]
+;    mov [TunnelIp], eax
+;
+;    ; tunnel port
+;    SpawnINI_Get_Int str_Tunnel, str_Port, 0
+;    and eax, 0xffff
+;    push eax
+;    call htons
+;    mov word [TunnelPort], ax
+;
+;    ; tunnel id
+;    SpawnINI_Get_Int str_Settings, str_Port, 0
+;    and eax, 0xffff
+;    push eax
+;    call htons
+;    mov word [TunnelId], ax
+;
+;    cmp word[TunnelPort],0
+;    jne .nosetport
+;    SpawnINI_Get_Int str_Settings, str_Port, 1234
+;    mov word [ListenPort], ax
+;    jmp .portset
+;.nosetport:
+;    mov word [ListenPort], 0
+;.portset:
 
     SpawnINI_Get_Bool str_Settings, str_Firestorm, 0
 
@@ -1456,7 +1456,7 @@ Initialize_Spawn:
     ; ProtocolVersion 0 stuff
     ; We just hack protocol 2 to act like protocol zero
     mov dword[ProtocolVersion], 2
-    mov byte[UseProtocolZero], 1
+;    mov byte[UseProtocolZero], 1
 
     ; FrameSendRate should not be configurable in proto 0
     mov dword [FrameSendRate], 2
@@ -1848,9 +1848,9 @@ Add_Human_Opponents:
     push eax
     call [inet_addr]
 
-    mov ecx, dword [CurrentOpponent]
-    dec ecx
-    mov [ecx * ListAddress_size + AddressList + ListAddress.ip], eax
+;    mov ecx, dword [CurrentOpponent]
+;    dec ecx
+;    mov [ecx * ListAddress_size + AddressList + ListAddress.ip], eax
 
     lea ecx, [OtherSection]
     SpawnINI_Get_Int ecx, str_Port, 0
@@ -1862,12 +1862,12 @@ Add_Human_Opponents:
     ; disable PortHack if different port than own
     cmp ax, [ListenPort]
     je .samePort
-    mov dword [PortHack], 0
+;    mov dword [PortHack], 0
 .samePort:
 
-    mov ecx, dword [CurrentOpponent]
-    dec ecx
-    mov [ecx * ListAddress_size + AddressList + ListAddress.port], ax
+;    mov ecx, dword [CurrentOpponent]
+;    dec ecx
+;    mov [ecx * ListAddress_size + AddressList + ListAddress.port], ax
 
     mov dword [esi+0x41], -1
 

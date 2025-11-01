@@ -135,13 +135,13 @@ OBJS = sym.o
 OBJS += src\globals.o
 
 # Source files included in ALL builds.
-OBJS += src/sun.ini.o
-OBJS += src/disable_dpi_scaling.o
-OBJS += src/disable_max_windowed_mode.o
-OBJS += src/no_window_frame.o
-OBJS += src/scrollrate_fix.o
-OBJS += src/single-proc-affinity.o
-OBJS += src/win8_compat-func.o
+# OBJS += src/sun.ini.o
+# OBJS += src/disable_dpi_scaling.o
+# OBJS += src/disable_max_windowed_mode.o
+# OBJS += src/no_window_frame.o
+# OBJS += src/scrollrate_fix.o
+# OBJS += src/single-proc-affinity.o
+# OBJS += src/win8_compat-func.o
 
 # -- Single player condition start -- 
 # The vast majority of patches should not be in the
@@ -150,20 +150,20 @@ OBJS += src/win8_compat-func.o
 ifndef SINGLEPLAYER
 
 OBJS += src/EventClass.o
-OBJS += src/Hook_Main_Loop.o
-OBJS += src/IonBlastClass_crash.o
-OBJS += src/add_animation_to_factories_without_weaponsfactory.o
-OBJS += src/add_team_better.o
+# OBJS += src/Hook_Main_Loop.o
+# OBJS += src/IonBlastClass_crash.o
+# OBJS += src/add_animation_to_factories_without_weaponsfactory.o
+# OBJS += src/add_team_better.o
 
-# Only include in: MOD_DTA MOD_TI MOD_TO MOD_RUBICON MOD_FD MOD_TM
-ifneq ($(call ifdef_any_of,MOD_DTA MOD_TI MOD_TO MOD_RUBICON MOD_FD MOD_TM),)
-OBJS += src/ai_target_emp_like_multimissile.o
-endif
+# # Only include in: MOD_DTA MOD_TI MOD_TO MOD_RUBICON MOD_FD MOD_TM
+# ifneq ($(call ifdef_any_of,MOD_DTA MOD_TI MOD_TO MOD_RUBICON MOD_FD MOD_TM),)
+# OBJS += src/ai_target_emp_like_multimissile.o
+# endif
 
-# Only include in: MOD_TI MOD_FD MOD_RUBICON
-ifneq ($(call ifdef_any_of,MOD_TI MOD_FD MOD_RUBICON),)
-OBJS += src/ai_target_droppods_like_multimissile.o
-endif
+# # Only include in: MOD_TI MOD_FD MOD_RUBICON
+# ifneq ($(call ifdef_any_of,MOD_TI MOD_FD MOD_RUBICON),)
+# OBJS += src/ai_target_droppods_like_multimissile.o
+# endif
 
 # OBJS += src/aircraft_not_reloading_fix.o
 # OBJS += src/aircraft_repair.o
@@ -181,7 +181,7 @@ endif
 # OBJS += src/carryall_click_under_glitch.o
 # OBJS += src/center_team.o
 OBJS += src/coach_mode.o
-OBJS += src/config.o
+# OBJS += src/config.o
 # OBJS += src/crate_patches.o
 # OBJS += src/destroytrigger_crash.o
 OBJS += src/disable_alt_tab.o
@@ -235,7 +235,7 @@ OBJS += src/log_more_oos.o
 # OBJS += src/multiplayer_units_placing.o
 # OBJS += src/multiple_factory_hack.o
 OBJS += src/mumblelink.o
-OBJS += src/new_events_s.o
+#OBJS += src/new_events_s.o
 # OBJS += src/no_charge_power_needed.o
 # OBJS += src/no_crate_respawn_with_crates_disabled.o
 # OBJS += src/no_guard_cursor_for_repair_vehicles.o
@@ -286,148 +286,148 @@ endif
 OBJS += src/wcsncpy.o
 # OBJS += src/basic_theme_fix.o
 
-# Only include in: MOD_DTA MOD_FD
-ifneq ($(call ifdef_any_of,MOD_DTA MOD_FD),)
-OBJS += src/vehicle_transports.o
-endif
+# # Only include in: MOD_DTA MOD_FD
+# ifneq ($(call ifdef_any_of,MOD_DTA MOD_FD),)
+# OBJS += src/vehicle_transports.o
+# endif
 
-# Only include in: MOD_DTA MOD_RUBICON
-ifneq ($(call ifdef_any_of,MOD_DTA MOD_RUBICON),)
-OBJS += src/allow_crate_overlay_in_multiplayer.o
-OBJS += src/extra_difficulty.o
-endif
+# # Only include in: MOD_DTA MOD_RUBICON
+# ifneq ($(call ifdef_any_of,MOD_DTA MOD_RUBICON),)
+# OBJS += src/allow_crate_overlay_in_multiplayer.o
+# OBJS += src/extra_difficulty.o
+# endif
 
 
-# DTA only sources.
-ifdef MOD_DTA
-OBJS += src/allow_building_placement_over_overlay.o
-OBJS += src/change_projectile_degeneration_speed.o
-OBJS += src/change_score_screen_music.o
-OBJS += src/dump_globals.o
-OBJS += src/fix_ear_blast.o
-OBJS += src/ingame_ui_text_color.o
-OBJS += src/remove_ion_storm_effects.o
-OBJS += src/score_screen_player_always_on_left.o
-endif
+# # DTA only sources.
+# ifdef MOD_DTA
+# OBJS += src/allow_building_placement_over_overlay.o
+# OBJS += src/change_projectile_degeneration_speed.o
+# OBJS += src/change_score_screen_music.o
+# OBJS += src/dump_globals.o
+# OBJS += src/fix_ear_blast.o
+# OBJS += src/ingame_ui_text_color.o
+# OBJS += src/remove_ion_storm_effects.o
+# OBJS += src/score_screen_player_always_on_left.o
+# endif
 
-# TO only sources.
-ifdef MOD_TO
-#OBJS += 
-endif
+# # TO only sources.
+# ifdef MOD_TO
+# #OBJS += 
+# endif
 
 
 # =========================================================
 # These sources will be omitted from Vinifera compatible builds.
 # =========================================================
-ifndef VINIFERA
-OBJS += src/buildingtype_initialization.o
-OBJS += src/cache_alot.o
+# ifndef VINIFERA
+# OBJS += src/buildingtype_initialization.o
+# OBJS += src/cache_alot.o
 
-# Only included in: MOD_TI
-ifdef MOD_TI
-OBJS += src/cloakstop_to_empimmunity.o
-OBJS += src/vinifera_unhardcode.o
-endif
+# # Only included in: MOD_TI
+# ifdef MOD_TI
+# OBJS += src/cloakstop_to_empimmunity.o
+# OBJS += src/vinifera_unhardcode.o
+# endif
 
-OBJS += src/cloakstop_to_toobigforcarryalls.o
-OBJS += src/disable_file_checks.o
-OBJS += src/disable_intro_movie.o
-OBJS += src/display_messages_typed_by_yourself.o
-OBJS += src/exception_catch.o
-OBJS += src/fix_mission_restart_difficulty_bug.o
-OBJS += src/fix_mouse_not_found_error.o
-OBJS += src/force_conversion_type.o
-OBJS += src/graphics_patch.o
-OBJS += src/harvesters_autoharvest.o
-OBJS += src/horv_via_undeploysinto.o
-OBJS += src/in-game_message_background.o
-OBJS += src/internet_cncnet.o
-OBJS += src/isomappack5_limit_extend.o
-OBJS += src/load_more_movies.o
-OBJS += src/max_pip_counts.o
-OBJS += src/mechanics.o
-OBJS += src/ionstorm_jumpjet_crash.o
+# OBJS += src/cloakstop_to_toobigforcarryalls.o
+# OBJS += src/disable_file_checks.o
+# OBJS += src/disable_intro_movie.o
+# OBJS += src/display_messages_typed_by_yourself.o
+# OBJS += src/exception_catch.o
+# OBJS += src/fix_mission_restart_difficulty_bug.o
+# OBJS += src/fix_mouse_not_found_error.o
+# OBJS += src/force_conversion_type.o
+# OBJS += src/graphics_patch.o
+# OBJS += src/harvesters_autoharvest.o
+# OBJS += src/horv_via_undeploysinto.o
+# OBJS += src/in-game_message_background.o
+# OBJS += src/internet_cncnet.o
+# OBJS += src/isomappack5_limit_extend.o
+# OBJS += src/load_more_movies.o
+# OBJS += src/max_pip_counts.o
+# OBJS += src/mechanics.o
+# OBJS += src/ionstorm_jumpjet_crash.o
 
-# Only include in: MOD_TO MOD_RUBICON MOD_FD MOD_TM TSCLIENT
-ifneq ($(call ifdef_any_of,MOD_TO MOD_RUBICON MOD_FD MOD_TM TSCLIENT),)
-OBJS += src/move_team_group_number.o
-endif
+# # Only include in: MOD_TO MOD_RUBICON MOD_FD MOD_TM TSCLIENT
+# ifneq ($(call ifdef_any_of,MOD_TO MOD_RUBICON MOD_FD MOD_TM TSCLIENT),)
+# OBJS += src/move_team_group_number.o
+# endif
 
-OBJS += src/new_search_dir.o
-OBJS += src/no-cd_iran.o
-OBJS += src/no_blowfish_dll.o
-OBJS += src/no_insignificant_death_announcement.o
-OBJS += src/no_movie_and_score_mix_dependency.o
-OBJS += src/no_sidecd_mix.o
-OBJS += src/oil_derricks.o
-OBJS += src/paradrop.o
-OBJS += src/random_loop_delay.o
-OBJS += src/remove_16bit_windowed_check.o
-OBJS += src/place_building_hotkey.o
-OBJS += src/repeat_last_building_hotkey.o
-OBJS += src/sidebar_cameo_sort.o
-OBJS += src/sidebar_cameo_sort_helper.o
-OBJS += src/text_triggers.o
-OBJS += src/whiteboy_cameo_bugfix.o
-OBJS += src/chat_ignore.o
-OBJS += src/chatallies.o
+# OBJS += src/new_search_dir.o
+# OBJS += src/no-cd_iran.o
+# OBJS += src/no_blowfish_dll.o
+# OBJS += src/no_insignificant_death_announcement.o
+# OBJS += src/no_movie_and_score_mix_dependency.o
+# OBJS += src/no_sidecd_mix.o
+# OBJS += src/oil_derricks.o
+# OBJS += src/paradrop.o
+# OBJS += src/random_loop_delay.o
+# OBJS += src/remove_16bit_windowed_check.o
+# OBJS += src/place_building_hotkey.o
+# OBJS += src/repeat_last_building_hotkey.o
+# OBJS += src/sidebar_cameo_sort.o
+# OBJS += src/sidebar_cameo_sort_helper.o
+# OBJS += src/text_triggers.o
+# OBJS += src/whiteboy_cameo_bugfix.o
+# OBJS += src/chat_ignore.o
+# OBJS += src/chatallies.o
 
-# The logger is needed for certain client features
-ifneq ($(call ifdef_any_of,MOD_DTA MOD_TI MOD_TO MOD_RUBICON MOD_FD MOD_TM TSCLIENT),)
-OBJS += src/logger.o
-endif
+# # The logger is needed for certain client features
+# ifneq ($(call ifdef_any_of,MOD_DTA MOD_TI MOD_TO MOD_RUBICON MOD_FD MOD_TM TSCLIENT),)
+# OBJS += src/logger.o
+# endif
 
-# Only included in: MOD_DTA MOD_TO
-ifneq ($(call ifdef_any_of,MOD_DTA MOD_TO),)
-OBJS += src/remove_iscoredefender_emp_immunity.o
-endif
+# # Only included in: MOD_DTA MOD_TO
+# ifneq ($(call ifdef_any_of,MOD_DTA MOD_TO),)
+# OBJS += src/remove_iscoredefender_emp_immunity.o
+# endif
 
-# Only include in: MOD_TO MOD_TI MOD_RUBICON MOD_FD MOD_TM TSCLIENT
-ifneq ($(call ifdef_any_of,MOD_TO MOD_TI MOD_RUBICON MOD_FD MOD_TM TSCLIENT),)
-OBJS += src/tiberium_stuff.o
-endif
+# # Only include in: MOD_TO MOD_TI MOD_RUBICON MOD_FD MOD_TM TSCLIENT
+# ifneq ($(call ifdef_any_of,MOD_TO MOD_TI MOD_RUBICON MOD_FD MOD_TM TSCLIENT),)
+# OBJS += src/tiberium_stuff.o
+# endif
 
-# TI only sources.
-ifdef MOD_TI
-OBJS += src/team_number_position.o
-endif
+# # TI only sources.
+# ifdef MOD_TI
+# OBJS += src/team_number_position.o
+# endif
 
-OBJS += src/tiberium4_blocks_infantry.o
+# OBJS += src/tiberium4_blocks_infantry.o
 
-# Sources included in mods but NOT the client.
-ifndef TSCLIENT
-OBJS += src/smarter_harvesters.o
-OBJS += src/tiberium_damage.o
-endif 
+# # Sources included in mods but NOT the client.
+# ifndef TSCLIENT
+# OBJS += src/smarter_harvesters.o
+# OBJS += src/tiberium_damage.o
+# endif 
 
-OBJS += src/rules_process.o
-OBJS += src/scale_movie_fix.o
-OBJS += src/scale_movie_fix_hack.o
-OBJS += src/screenshots_in_subdir.o
-OBJS += src/scriptaction4.o
-OBJS += src/skip_score.o
-OBJS += src/veterancy_crate_check_trainable.o
-OBJS += src/video_mode_hacks.o
-OBJS += src/wndproc.o
-endif
+# OBJS += src/rules_process.o
+# OBJS += src/scale_movie_fix.o
+# OBJS += src/scale_movie_fix_hack.o
+# OBJS += src/screenshots_in_subdir.o
+# OBJS += src/scriptaction4.o
+# OBJS += src/skip_score.o
+# OBJS += src/veterancy_crate_check_trainable.o
+# OBJS += src/video_mode_hacks.o
+# OBJS += src/wndproc.o
+# endif
 
 
 # =========================================================
 # Spawner sources.
 # =========================================================
-OBJS += src/spawner/auto-surrender.o
-OBJS += src/spawner/auto_ally_by_spawn_loc.o
-OBJS += src/spawner/auto_ss.o
-OBJS += src/spawner/build_off_ally.o
-OBJS += src/spawner/is_ally_or_spec.o
-OBJS += src/spawner/nethack.o
-OBJS += src/spawner/protocol_zero.o
-OBJS += src/spawner/protocol_zero_c.o
-OBJS += src/spawner/random_map.o
-OBJS += src/spawner/selectable_spawns.o
+# OBJS += src/spawner/auto-surrender.o
+# OBJS += src/spawner/auto_ally_by_spawn_loc.o
+# OBJS += src/spawner/auto_ss.o
+# OBJS += src/spawner/build_off_ally.o
+# OBJS += src/spawner/is_ally_or_spec.o
+# OBJS += src/spawner/nethack.o
+# OBJS += src/spawner/protocol_zero.o
+# OBJS += src/spawner/protocol_zero_c.o
+# OBJS += src/spawner/random_map.o
+#OBJS += src/spawner/selectable_spawns.o
 OBJS += src/spawner/spawner.o
-OBJS += src/spawner/spectators.o
-OBJS += src/spawner/statistics.o
+# OBJS += src/spawner/spectators.o
+# OBJS += src/spawner/statistics.o
 
 
 # =========================================================
@@ -470,11 +470,11 @@ endif
 ifdef WWDEBUG
 
 # Not to be included in Vinifera builds. 
-ifndef VINIFERA
-    OBJS += src/mpdebug.o
-    OBJS += src/debugging_help.o
-    OBJS += src/tactical_zoom.o
-endif
+# ifndef VINIFERA
+#     OBJS += src/mpdebug.o
+#     OBJS += src/debugging_help.o
+#     OBJS += src/tactical_zoom.o
+# endif
 
 #
 # Debug console
@@ -482,9 +482,9 @@ endif
 ifdef WWDEBUG_CONSOLE
 
 # Not to be included in Vinifera builds. 
-ifndef VINIFERA
-    OBJS += src/ts_debug.o
-endif
+# ifndef VINIFERA
+#     OBJS += src/ts_debug.o
+# endif
 
 endif
 
@@ -494,56 +494,56 @@ endif
 # =========================================================
 # Bink movie support
 # =========================================================
-OBJS += src/binkmovie/bink_load_dll.o
-OBJS += src/binkmovie/bink_patches.o
-OBJS += src/binkmovie/bink_asm_patches.o
-OBJS += src/binkmovie/binkmovie.o
+# OBJS += src/binkmovie/bink_load_dll.o
+# OBJS += src/binkmovie/bink_patches.o
+# OBJS += src/binkmovie/bink_asm_patches.o
+# OBJS += src/binkmovie/binkmovie.o
 
 
 # =========================================================
 # 3rd Party sources
 # =========================================================
 # Not to be included in Vinifera builds. 
-ifndef VINIFERA
-    OBJS += 3rdparty/s_floorf.o
-    OBJS += 3rdparty/lodepng.o
-    OBJS += src/write_jpg_png.o
-endif
+# ifndef VINIFERA
+#     OBJS += 3rdparty/s_floorf.o
+#     OBJS += 3rdparty/lodepng.o
+#     OBJS += src/write_jpg_png.o
+# endif
 
 # -- Single player condition end --
 endif
 
 
-# =========================================================
-# Mod specific hacks
-# =========================================================
-ifdef TSCLIENT
-    OBJS += src/ts_hacks.o
-endif
-ifdef TIBSUN
-    OBJS += src/ts_hacks.o
-endif
-ifdef SINGLEPLAYER
-    #OBJS += src/ts_hacks.o
-endif
-ifdef MOD_DTA
-    OBJS += src/dta_hacks.o
-endif
-ifdef MOD_TI
-    OBJS += src/ti_hacks.o
-endif
-ifdef MOD_TO
-    OBJS += src/to_hacks.o
-endif
-ifdef MOD_RUBICON
-    OBJS += src/rubicon_hacks.o
-endif
-ifdef MOD_FD
-    OBJS += src/fd_hacks.o
-endif
-ifdef MOD_TM
-    OBJS += src/tm_hacks.o
-endif
+# # =========================================================
+# # Mod specific hacks
+# # =========================================================
+# ifdef TSCLIENT
+#     OBJS += src/ts_hacks.o
+# endif
+# ifdef TIBSUN
+#     OBJS += src/ts_hacks.o
+# endif
+# ifdef SINGLEPLAYER
+#     #OBJS += src/ts_hacks.o
+# endif
+# ifdef MOD_DTA
+#     OBJS += src/dta_hacks.o
+# endif
+# ifdef MOD_TI
+#     OBJS += src/ti_hacks.o
+# endif
+# ifdef MOD_TO
+#     OBJS += src/to_hacks.o
+# endif
+# ifdef MOD_RUBICON
+#     OBJS += src/rubicon_hacks.o
+# endif
+# ifdef MOD_FD
+#     OBJS += src/fd_hacks.o
+# endif
+# ifdef MOD_TM
+#     OBJS += src/tm_hacks.o
+# endif
 
 
 # =========================================================

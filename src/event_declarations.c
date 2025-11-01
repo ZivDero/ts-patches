@@ -122,9 +122,9 @@ Extended_Events(EventClass *e)
         Toggle_Control(e);
         break;
 #endif
-    case 0x25:
-        Handle_Timing_Change(e);
-        break;
+    // case 0x25:
+    //     Handle_Timing_Change(e);
+    //     break;
     default:
         WWDebug_Printf("Extended event not found %d\n", e->Type);
     }

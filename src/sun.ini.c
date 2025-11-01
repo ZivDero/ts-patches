@@ -26,10 +26,10 @@ int TextBackgroundColor = 0;
 void LoadSunIni()
 {
     IsNoCD = SunIni_GetBool("Options", "NoCD", true);
-    if (SunIni_GetBool("Options", "SingleProcAffinity", true))
-        SetSingleProcAffinity();
-    else
-        SetMultiProcAffinity();
+    // if (SunIni_GetBool("Options", "SingleProcAffinity", true))
+    //     SetSingleProcAffinity();
+    // else
+    //     SetMultiProcAffinity();
 
     VideoBackBuffer = SunIni_GetBool("Video", "VideoBackBuffer", true);
     UsePNG = SunIni_GetBool("Video", "UsePNG", UsePNG);
