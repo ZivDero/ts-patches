@@ -22,7 +22,7 @@ HookInitCommands() {
 #ifdef SHAREDCONTROL
                                  &GrantControlCommand,
 #endif
-                                 &ToggleInfoPanelCommand,
+//                                 &ToggleInfoPanelCommand,
 #ifndef VINIFERA
                                  &PlaceBuildingCommand,
                                  &RepeatBuildingCommand,

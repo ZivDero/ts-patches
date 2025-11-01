@@ -243,15 +243,15 @@ OBJS += src/new_events_s.o
 # OBJS += src/online_optimizations.o
 #OBJS += src/only_the_host_may_change_gamespeed.o
 OBJS += src/override_colors.o
-OBJS += src/radar_event_hacks.o
-OBJS += src/rage_quit.o
-OBJS += src/recon_kick.o
+# OBJS += src/radar_event_hacks.o
+# OBJS += src/rage_quit.o
+# OBJS += src/recon_kick.o
 # OBJS += src/record_rng_func.o
 # OBJS += src/record_anim_constructor_func.o
 # OBJS += src/record_facing_changes_func.o
 # OBJS += src/record_tarcom_changes_func.o
 # OBJS += src/record_override_mission_func.o
-OBJS += src/reinforcements_player_specific.o
+# OBJS += src/reinforcements_player_specific.o
 OBJS += src/response_time_func.o
 
 # Only include in: MOD_TO MOD_TI
@@ -259,32 +259,32 @@ ifneq ($(call ifdef_any_of,MOD_TO MOD_TI),)
 OBJS += src/reveal_crate_reshroud.o
 endif
 
-OBJS += src/saved_games_in_subdir.o
-OBJS += src/savegame.o
-OBJS += src/scrap_metal_explosion.o
+# OBJS += src/saved_games_in_subdir.o
+# OBJS += src/savegame.o
+# OBJS += src/scrap_metal_explosion.o
 
 # Only include in: MOD_TO MOD_RUBICON MOD_FD MOD_TM TSCLIENT
 ifneq ($(call ifdef_any_of,MOD_TO MOD_TI MOD_RUBICON MOD_FD MOD_TM TSCLIENT),)
 OBJS += src/shared_control.o
 endif
 
-OBJS += src/short_connection_timeout.o
-OBJS += src/show_stats.o
-OBJS += src/sidebar.o
-OBJS += src/sideindex_improvements_v2.o
-OBJS += src/singleplayer_objects_on_multiplayer_map_crash.o
-OBJS += src/smarter_firesale.o
-OBJS += src/spy_fix.o
-OBJS += src/unit_self_heal_repair_step.o
-OBJS += src/tiberium_on_slope_crash.o
-OBJS += src/tileset255_bridgerepairfix.o
-OBJS += src/trigger_actions_extended.o
-OBJS += src/ts_util.o
-OBJS += src/veterancy_from_allies.o
-OBJS += src/voxelanim_damage_bug.o
-OBJS += src/waypoint_enhancements.o
+# OBJS += src/short_connection_timeout.o
+# OBJS += src/show_stats.o
+# OBJS += src/sidebar.o
+# OBJS += src/sideindex_improvements_v2.o
+# OBJS += src/singleplayer_objects_on_multiplayer_map_crash.o
+# OBJS += src/smarter_firesale.o
+# OBJS += src/spy_fix.o
+# OBJS += src/unit_self_heal_repair_step.o
+# OBJS += src/tiberium_on_slope_crash.o
+# OBJS += src/tileset255_bridgerepairfix.o
+# OBJS += src/trigger_actions_extended.o
+# OBJS += src/ts_util.o
+# OBJS += src/veterancy_from_allies.o
+# OBJS += src/voxelanim_damage_bug.o
+# OBJS += src/waypoint_enhancements.o
 OBJS += src/wcsncpy.o
-OBJS += src/basic_theme_fix.o
+# OBJS += src/basic_theme_fix.o
 
 # Only include in: MOD_DTA MOD_FD
 ifneq ($(call ifdef_any_of,MOD_DTA MOD_FD),)

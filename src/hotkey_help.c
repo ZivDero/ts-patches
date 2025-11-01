@@ -84,7 +84,7 @@ void
 InfoPanelHotkeysInit()
 {
     static vtCommandClass *search_keys[] = {
-        &vtToggleInfoPanelCommand,
+        //&vtToggleInfoPanelCommand,
 #ifndef VINIFERA
         &vtChatToAlliesCommand,
         &vtChatToAllCommand,
